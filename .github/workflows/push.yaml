@@ -9,8 +9,6 @@ on:
 
 env:
   GITHUB_REGISTRY: ghcr.io
-  DOCKER_IMAGE_NAME: <docker_image_name>
-  GITHUB_NAMESPACE: valtimo-cloud
 
 jobs:
   build:
@@ -38,9 +36,8 @@ jobs:
         run: |
           npm install
           npm run build
-
-      - name: Build artifacts
-        run: ./gradlew build
+        env:
+          NODE_OPTIONS: "--max_old_space_size=4096"
 
       - name: Archive dist folder
         uses: actions/upload-artifact@v4
@@ -86,7 +83,7 @@ jobs:
       - id: docker_meta
         uses: docker/metadata-action@v4.4.0
         with:
-          images: ${{ env.GITHUB_REGISTRY }}/${{ env.GITHUB_NAMESPACE }}/${{ env.DOCKER_IMAGE_NAME }}
+          images: ${{ env.GITHUB_REGISTRY }}/${{ github.repository_owner }}/${{ github.event.repository.name }}
           tags: type=raw,value=${{ needs.build.outputs.tagToDeploy }}
 
       - name: Build and push Docker image
@@ -112,7 +109,7 @@ jobs:
       - name: Verify the images
         run: |
           branch=${GITHUB_REF##*/}
-          cosign verify ${{ env.GITHUB_REGISTRY }}/${{ env.GITHUB_NAMESPACE }}/${{ env.DOCKER_IMAGE_NAME }}:${{ needs.build.outputs.tagToDeploy }} \
-             --certificate-identity https://github.com/${{ env.GITHUB_NAMESPACE }}/${{ env.DOCKER_IMAGE_NAME }}/.github/workflows/push.yaml@refs/heads/${branch} \
+          cosign verify ${{ env.GITHUB_REGISTRY }}/${{ github.repository_owner }}/${{ github.event.repository.name }}:${{ needs.build.outputs.tagToDeploy }} \
+             --certificate-identity https://github.com/${{ github.repository_owner }}/${{ github.event.repository.name }}/.github/workflows/push.yaml@refs/heads/${branch} \
              --certificate-oidc-issuer https://token.actions.githubusercontent.com | jq
 
