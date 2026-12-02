@@ -41,9 +41,6 @@ jobs:
         env:
           NODE_OPTIONS: "--max_old_space_size=4096"
 
-      - name: Build artifacts
-        run: ./gradlew build
-
       - name: Archive dist folder
         uses: actions/upload-artifact@v4
         with:
