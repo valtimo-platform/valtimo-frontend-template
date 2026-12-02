@@ -9,8 +9,8 @@ on:
 
 env:
   GITHUB_REGISTRY: ghcr.io
-  DOCKER_IMAGE_NAME: valtimo-frontend
-  GITHUB_NAMESPACE: valtimo-cloud
+  DOCKER_IMAGE_NAME: valtimo-frontend-template
+  GITHUB_NAMESPACE: valtimo-platform
 
 jobs:
   build:
