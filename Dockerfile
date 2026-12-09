@@ -1,4 +1,4 @@
-FROM nginxinc/nginx-unprivileged:1.27-alpine
+FROM nginx/nginx-unprivileged:1.31-alpine
 
 COPY --chown=1000:1000 ./deployment/dist /usr/share/nginx/html
 COPY --chown=1000:1000 .well-known/security.txt /usr/share/nginx/html/.well-known/security.txt
